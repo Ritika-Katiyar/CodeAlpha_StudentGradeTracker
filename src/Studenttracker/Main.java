@@ -12,7 +12,13 @@ public class Main {
         s1.marks = new int[5];
         for (int i = 0; i < 5; i++) {
             System.out.print("Enter marks for subject " + (i + 1) + ": ");
-            s1.marks[i] = sc.nextInt();
+            int mark = sc.nextInt();
+            while (mark < 0 || mark > 100) {
+                System.out.println("Invalid marks! Enter between 0 and 100.");
+                System.out.print("Enter marks again: ");
+                mark = sc.nextInt();
+            }
+            s1.marks[i] = mark;
         }
         System.out.println("----- STUDENT DETAILS -----");
         System.out.println("Name: " + s1.name);
