@@ -32,4 +32,23 @@ public class student {
             return "Fail";
         }
     }
+    int calculateHighestMark() {
+        int highest = marks[0];
+        for (int mark : marks) {
+            if (mark > highest) {
+                highest = mark;
+            }
+        }
+        return highest;
+    }
+    int calculateLowestMark() {
+        int lowest = marks[0];
+
+        for (int mark : marks) {
+            if (mark < lowest) {
+                lowest = mark;
+            }
+        }
+        return lowest;
+    }
 }

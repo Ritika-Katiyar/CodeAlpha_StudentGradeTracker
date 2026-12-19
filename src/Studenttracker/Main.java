@@ -34,5 +34,7 @@ public class Main {
         System.out.println("Average: " + s1.calculateAverage());
         System.out.println("Percentage: " + s1.calculatePercentage() + "%");
         System.out.println("Grade: " + s1.calculateGrade());
+        System.out.println("Highest Marks: " + s1.calculateHighestMark());
+        System.out.println("Lowest Marks: " + s1.calculateLowestMark());
     }
 }
