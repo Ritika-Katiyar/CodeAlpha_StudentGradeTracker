@@ -3,38 +3,77 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        student s1 = new student();
-        System.out.println("----- STUDENT GRADE TRACKER -----");
-        System.out.print("Enter student name: ");
-        s1.name = sc.nextLine();
-        System.out.print("Enter roll number: ");
-        s1.rollNumber = sc.nextInt();
-        s1.marks = new int[5];
-        for (int i = 0; i < 5; i++) {
-            System.out.print("Enter marks for subject " + (i + 1) + ": ");
-            int mark = sc.nextInt();
-            while (mark < 0 || mark > 100) {
-                System.out.println("Invalid marks! Enter between 0 and 100.");
-                System.out.print("Enter marks again: ");
-                mark = sc.nextInt();
+        System.out.print("Enter number of students: ");
+        int n = sc.nextInt();
+        while (n <= 0) {
+            System.out.println("Invalid input! Enter at least 1 student.");
+            System.out.print("Enter number of students: ");
+            n = sc.nextInt();
+        }
+        sc.nextLine();
+        student[] students = new student[n];
+        for (int i = 0; i < n; i++) {
+            students[i] = new student();
+            System.out.println("----- STUDENT GRADE TRACKER -----");
+            System.out.print("Enter student name: ");
+            students[i].name = sc.nextLine();
+            System.out.print("Enter roll number: ");
+            students[i].rollNumber = sc.nextInt();
+            students[i].marks = new int[5];
+            for (int j = 0; j < 5; j++) {
+                System.out.print("Enter marks for subject " + (j + 1) + ": ");
+                int mark = sc.nextInt();
+                while (mark < 0 || mark > 100) {
+                    System.out.println("Invalid marks! Enter between 0 and 100.");
+                    System.out.print("Enter marks again: ");
+                    mark = sc.nextInt();
+                }
+                students[i].marks[j] = mark;
             }
-            s1.marks[i] = mark;
+            sc.nextLine();
         }
-        System.out.println("----- STUDENT DETAILS -----");
-        System.out.println("Name: " + s1.name);
-        System.out.println("Roll Number: " + s1.rollNumber);
-        for (int i = 0; i < 5; i++) {
-            System.out.println("Subject " + (i + 1) + ": " + s1.marks[i]);
+        for (int i = 0; i < n; i++) {
+            System.out.println("================================");
+            System.out.println("        STUDENT DETAILS");
+            System.out.println("================================");
+            System.out.println("Name: " + students[i].name);
+            System.out.println("Roll Number: " + students[i].rollNumber);
+            for (int j = 0; j < 5; j++) {
+                System.out.println("Subject " + (j + 1) + ": " + students[i].marks[j]);
+            }
+            System.out.println("----- STUDENT RESULT -----");
+            System.out.println("Student Name: " + students[i].name);
+            System.out.println("Roll Number: " + students[i].rollNumber);
+            System.out.println("Total Marks: " + students[i].calculateTotal());
+            System.out.println("Average: " + students[i].calculateAverage());
+            System.out.println("Percentage: " + students[i].calculatePercentage() + "%");
+            System.out.println("Grade: " + students[i].calculateGrade());
+            System.out.println("Highest Marks: " + students[i].calculateHighestMark());
+            System.out.println("Lowest Marks: " + students[i].calculateLowestMark());
         }
-        sc.close();
-        System.out.println("----- STUDENT RESULT -----");
-        System.out.println("Student Name: " + s1.name);
-        System.out.println("Roll Number: " + s1.rollNumber);
-        System.out.println("Total Marks: " + s1.calculateTotal());
-        System.out.println("Average: " + s1.calculateAverage());
-        System.out.println("Percentage: " + s1.calculatePercentage() + "%");
-        System.out.println("Grade: " + s1.calculateGrade());
-        System.out.println("Highest Marks: " + s1.calculateHighestMark());
-        System.out.println("Lowest Marks: " + s1.calculateLowestMark());
+        double totalPercentage = 0;
+        double highestPercentage = 0;
+        double lowestPercentage = 100;
+        String topperName = "";
+        String lowestName = "";
+        for (int i = 0; i < n; i++) {
+            double percentage = students[i].calculatePercentage();
+            totalPercentage += percentage;
+            if (percentage > highestPercentage) {
+                highestPercentage = percentage;
+                topperName = students[i].name;
+            }
+            if (percentage < lowestPercentage) {
+                lowestPercentage = percentage;
+                lowestName = students[i].name;
+            }
+        }
+        System.out.println("----- CLASS PERFORMANCE SUMMARY -----");
+        System.out.println("Total Students: " + n);
+        System.out.println("Class Average: " + (totalPercentage / n) + "%");
+        System.out.println("Topper: " + topperName);
+        System.out.println("Highest Percentage: " + highestPercentage + "%");
+        System.out.println("Lowest Student: " + lowestName);
+        System.out.println("Lowest Percentage: " + lowestPercentage + "%");
     }
 }
