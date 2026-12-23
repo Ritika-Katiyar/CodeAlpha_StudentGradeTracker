@@ -75,5 +75,20 @@ public class Main {
         System.out.println("Highest Percentage: " + highestPercentage + "%");
         System.out.println("Lowest Student: " + lowestName);
         System.out.println("Lowest Percentage: " + lowestPercentage + "%");
+
+        System.out.println("\n========== SUMMARY REPORT ==========");
+
+        System.out.printf("%-15s %-10s %-10s %-10s %-10s%n",
+                "Name", "Roll No.", "Total", "Average", "Grade");
+
+        for (int i = 0; i < n; i++) {
+            System.out.printf("%-15s %-10d %-10d %-10.2f %-10s%n",
+                    students[i].name,
+                    students[i].rollNumber,
+                    students[i].calculateTotal(),
+                    students[i].calculateAverage(),
+                    students[i].calculateGrade());
+        }
     }
 }
+
